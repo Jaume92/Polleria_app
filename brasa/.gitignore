@@ -1,0 +1,11 @@
+node_modules/
+android/.gradle/
+android/build/
+android/app/build/
+android/app/src/main/assets/
+android/local.properties
+*.keystore
+*.jks
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm

@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Buen Provecho · Cocina</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="pickup-summary.css">
+  <link rel="stylesheet" href="kitchen-layout.css">
+  <script defer src="domain.js"></script>
+  <script defer src="pickup-summary.js"></script>
+  <script defer src="kitchen-native.js"></script>
+  <script defer src="kitchen.js"></script>
+</head>
+<body class="kitchen-mode">
+  <div class="shell"><main class="main">
+    <header class="kitchen-header">
+      <div class="kitchen-brand"><strong id="business">Buen Provecho</strong><span>Cocina</span></div>
+      <h1 id="kitchen-title" class="kitchen-sr-only">Cocina</h1>
+      <div class="kitchen-tabs" role="tablist" aria-label="Vista de cocina">
+        <button id="orders-tab" type="button" role="tab" aria-selected="true" aria-controls="kitchen-orders-view">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>Pedidos
+        </button>
+        <button id="pickup-open" type="button" role="tab" aria-selected="false" aria-controls="pickup-summary-view" tabindex="-1">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h18v18H3zM3 9h18M3 15h18M9 3v18M15 3v18"/></svg>Productos por recogida
+        </button>
+      </div>
+      <div class="kitchen-header-tools">
+        <span id="connection-pilot" class="connection-pilot connecting" role="img" aria-label="Conectando" title="Conectando"></span>
+        <button id="kitchen-settings" type="button" aria-label="Ajustes de Cocina" title="Ajustes">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 3 1-2h4l1 2 3 2h2l2 4-1 2v3l1 2-2 4h-2l-3 2-1 2h-4l-1-2-3-2H4l-2-4 1-2v-3L2 9l2-4h2l3-2zM16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0"/></svg>
+        </button>
+      </div>
+    </header>
+    <div id="connection-status" class="kitchen-sr-only" role="status" aria-live="polite">Conectando con Pedidos</div>
+    <div id="kitchen-notice" class="kitchen-notice" role="status" aria-live="polite" hidden></div>
+    <section id="kitchen-orders-view" role="tabpanel" aria-labelledby="orders-tab">
+      <div class="kitchen-filterbar">
+        <div class="kitchen-date-controls">
+          <button id="today" class="secondary" type="button">Hoy</button>
+          <input id="kitchen-date" type="date" aria-label="Fecha de los pedidos">
+        </div>
+        <label class="kitchen-pickup-filter"><span>Recogida</span><select id="kitchen-time-filter" aria-label="Filtrar por hora de recogida"><option value="all">Todo el horario</option></select></label>
+        <select id="kitchen-filter" aria-label="Filtrar estado"><option value="active">Pendientes</option><option value="all">Todos</option><option value="3">Entregados</option></select>
+        <input id="kitchen-search" type="search" aria-label="Buscar por nombre o número de pedido" placeholder="Nombre o nº de pedido…">
+        <span id="kitchen-count" aria-live="polite">0 pendientes</span>
+      </div>
+      <div id="kitchen-custom-time" class="kitchen-custom-time" hidden>
+        <label>Desde<input id="kitchen-time-from" type="time" step="60" value="13:00" aria-label="Desde qué hora"></label>
+        <label>Hasta<input id="kitchen-time-to" type="time" step="60" value="13:45" aria-label="Hasta qué hora"></label>
+        <span id="kitchen-time-error" role="alert"></span>
+      </div>
+      <div id="orders-list" class="kitchen-orders"></div>
+    </section>
+    <section id="pickup-summary-view" role="tabpanel" aria-labelledby="pickup-open" hidden></section>
+  </main></div>
+  <dialog id="order-details" class="kitchen-dialog" aria-labelledby="order-details-title">
+    <header><h2 id="order-details-title">Pedido</h2><button type="button" data-close-order class="secondary" aria-label="Cerrar pedido">×</button></header>
+    <div id="order-details-body" class="order-details-body"></div>
+    <footer class="order-details-footer"><button id="order-details-deliver" type="button" class="primary" hidden>✓ Entregar</button><div id="order-print-option" class="order-print-option" hidden>
+        <div class="order-print-copy"><strong>Imprimir ticket</strong><small id="order-print-state">No</small></div>
+        <label class="print-switch" aria-label="Imprimir ticket al entregar">
+          <input id="order-print-toggle" type="checkbox" role="switch" aria-label="Imprimir ticket: Sí o No">
+          <span class="print-switch-track" aria-hidden="true"></span>
+        </label>
+      </div><button type="button" data-close-order class="secondary">Cerrar</button></footer>
+  </dialog>
+  <dialog id="kitchen-settings-dialog" class="kitchen-dialog" aria-labelledby="kitchen-settings-title">
+    <header><h2 id="kitchen-settings-title">Ajustes de Cocina</h2><button id="settings-close" type="button" class="secondary" aria-label="Cerrar ajustes">×</button></header>
+    <div class="kitchen-settings-options">
+      <button id="connect-settings" class="secondary" type="button" hidden>Conectar por QR</button>
+      <button id="printer-settings" class="secondary" type="button" hidden>Impresora</button>
+      <button id="sound" class="secondary" type="button">Activar sonido</button>
+      <button id="fullscreen" class="secondary" type="button">Pantalla completa</button>
+      <button id="tablet-settings" class="secondary" type="button" hidden>Ajustes de la tablet y modo de uso</button>
+    </div>
+    <section class="developer-about" aria-label="Acerca de"><h3>Acerca de</h3><a class="developer-signature" href="https://www.jaumerrm.dev/" rel="external noopener noreferrer" aria-label="Desarrollado por jaumerrm.dev. Abrir página web"><img src="assets/jaumerrm-logo.png" alt="jaumerrm." width="222" height="56"><span>Desarrollado por <strong>jaumerrm.dev</strong></span></a></section>
+  </dialog>
+</body>
+</html>

@@ -1,0 +1,32 @@
+{
+  "id": "buenprovecho-carta-2026-10-30-v1",
+  "products": [
+    {"name":"Pollo","price":1150,"category":"Pollos y complementos","aliases":["Pollo asado"]},
+    {"name":"1/2 pollo","price":650,"category":"Pollos y complementos","aliases":["Medio pollo"]},
+    {"name":"Patatas","price":400,"category":"Pollos y complementos","aliases":["Patatas fritas"]},
+    {"name":"1/2 patatas","price":350,"category":"Pollos y complementos","aliases":["Media ración de patatas","patata medias"]},
+    {"name":"Pimientos","price":400,"category":"Pollos y complementos"},
+    {"name":"1/2 pimientos","price":200,"category":"Pollos y complementos"},
+    {"name":"Botecito de salsa","price":160,"category":"Pollos y complementos"},
+    {"name":"Pan baguette","price":130,"category":"Pollos y complementos"},
+    {"name":"Pan piña","price":160,"category":"Pollos y complementos"},
+    {"name":"Ensaladilla casera","price":660,"category":"Raciones"},
+    {"name":"Ensaladilla gambas","price":660,"category":"Raciones"},
+    {"name":"Ensalada pimientos","price":660,"category":"Raciones"},
+    {"name":"Patatas Ali-Oli","price":650,"category":"Raciones"},
+    {"name":"Croquetas","price":890,"category":"Raciones"},
+    {"name":"Carne con tomate","price":700,"category":"Raciones"},
+    {"name":"Campera","price":650,"category":"Raciones"},
+    {"name":"Huevos rellenos","price":660,"category":"Raciones"},
+    {"name":"Gazpacho","price":390,"category":"Raciones"},
+    {"name":"Alitas","price":800,"category":"Raciones"},
+    {"name":"Orejas al ajillo","price":700,"category":"Raciones"},
+    {"name":"Boquerones","price":790,"category":"Raciones"},
+    {"name":"Tortilla de patatas","price":760,"category":"Raciones"},
+    {"name":"Bebida 2 litros","price":250,"category":"Bebidas"},
+    {"name":"Latas","price":140,"category":"Bebidas"},
+    {"name":"Agua grande","price":180,"category":"Aguas"},
+    {"name":"Agua 500 ml","price":100,"category":"Aguas"},
+    {"name":"Bolsa de patatas","price":250,"category":"Pollos y complementos"}
+  ]
+}

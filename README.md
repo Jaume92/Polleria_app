@@ -160,3 +160,6 @@ Conversión a aplicación PWA para tablets
 Autor
 
 Jaume
+## Versión actual BRASA para tablets
+
+La versión actual de la app de gestión se encuentra en [`brasa/`](brasa/README.md). Incluye los modos de Pedidos y Cocina, impresión HOIN, sincronización local y la nueva pantalla web de preparación para Android TV. El proyecto FastAPI original de este repositorio se mantiene en la raíz como prototipo anterior.

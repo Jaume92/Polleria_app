@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#5b160d">
+  <title>Buen Provecho · Preparación</title>
+  <link rel="stylesheet" href="/tv.css">
+  <script defer src="/tv.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark" aria-hidden="true">BP</span><div><strong id="business">Buen Provecho</strong><small>Panel de preparación</small></div></div>
+    <div class="topbar-right"><span id="connection" class="connection"><i></i><span>Conectando…</span></span><time id="clock">--:--</time></div>
+  </header>
+  <main>
+    <section class="heading"><div><p class="eyebrow">COCINA · HOY</p><h1>Productos por preparar</h1><p id="date-label" class="date-label">Cargando fecha…</p></div><button id="refresh" type="button" aria-label="Actualizar ahora">↻ <span>Actualizar</span></button></section>
+    <section class="metrics" aria-label="Resumen"><article><span>Pedidos pendientes</span><strong id="order-count">—</strong></article><article><span>Unidades por preparar</span><strong id="unit-count">—</strong></article><article><span>Última actualización</span><strong id="updated-at">—</strong></article></section>
+    <section id="products" class="products" aria-live="polite" aria-busy="true"></section>
+    <p id="empty" class="empty" hidden>No hay productos pendientes para preparar.</p>
+    <p id="error" class="error" role="status" hidden>Sin conexión con Pedidos. Reintentando…</p>
+  </main>
+  <footer><span>Las cantidades bajan cuando el pedido se marca como entregado.</span><button id="fullscreen" type="button">Pantalla completa</button></footer>
+</body>
+</html>

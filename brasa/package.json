@@ -1,0 +1,21 @@
+{
+  "name": "appgestionbuenprovecho",
+  "version": "2.2.0",
+  "description": "Buen Provecho - Gestión de pedidos y cocina",
+  "private": true,
+  "main": "desktop/main.cjs",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test test/*.test.cjs",
+    "check": "node --check app.js && node --check kitchen.js && node --check network.js && node --check desktop/main.cjs && node --check desktop/store.cjs && node --check desktop/kitchen-server.cjs",
+    "package": "node scripts/package.cjs",
+    "android:build": "node scripts/android-build.cjs"
+  },
+  "devDependencies": {
+    "electron": "45.0.0"
+  },
+  "dependencies": {
+    "qrcode-generator": "2.0.4"
+  },
+  "productName": "appgestionBuenprovecho"
+}

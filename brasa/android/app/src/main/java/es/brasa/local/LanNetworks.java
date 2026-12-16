@@ -1,0 +1,7 @@
+package es.brasa.local;
+import android.content.*;import android.net.*;import java.net.*;import java.util.*;import org.json.*;
+public final class LanNetworks {
+ public static Network preferred(Context c){ConnectivityManager manager=(ConnectivityManager)c.getSystemService(Context.CONNECTIVITY_SERVICE);Network fallback=null;for(Network n:manager.getAllNetworks()){NetworkCapabilities cap=manager.getNetworkCapabilities(n);if(cap==null)continue;if(cap.hasTransport(NetworkCapabilities.TRANSPORT_ETHERNET))return n;if(cap.hasTransport(NetworkCapabilities.TRANSPORT_WIFI))fallback=n;}return fallback;}
+ public static URLConnection open(Context c,URL url)throws Exception{Network n=preferred(c);return n==null?url.openConnection():n.openConnection(url);}
+ public static JSONObject info(Context c)throws Exception{ConnectivityManager m=(ConnectivityManager)c.getSystemService(Context.CONNECTIVITY_SERVICE);JSONArray addresses=new JSONArray();boolean ethernet=false;Network preferred=preferred(c);if(preferred!=null){NetworkCapabilities cap=m.getNetworkCapabilities(preferred);ethernet=cap!=null&&cap.hasTransport(NetworkCapabilities.TRANSPORT_ETHERNET);LinkProperties p=m.getLinkProperties(preferred);if(p!=null)for(LinkAddress a:p.getLinkAddresses()){String ip=a.getAddress().getHostAddress();if(KitchenLink.isPrivate(ip))addresses.put(ip);}}return new JSONObject().put("ethernet",ethernet).put("connected",addresses.length()>0).put("addresses",addresses).put("transport",ethernet?"Ethernet":"Red local");}
+}

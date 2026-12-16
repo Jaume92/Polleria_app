@@ -1,0 +1,2 @@
+const {test}=require('node:test'),assert=require('node:assert/strict'),D=require('../domain.js');
+test('La bolsa es manual: no se añade al abrir pedido y conserva su precio si se elige',()=>{const products=[{id:1,name:'Bolsa',active:true,price:10}];assert.deepEqual(D.withDefaultBag(products),[]);const lines=[{productId:1,name:'Bolsa',qty:1,price:10,catalogPrice:10,notes:''}];const copy=D.withDefaultBag(products,lines);assert.deepEqual(copy,lines);assert.notEqual(copy,lines);assert.equal(D.total({lines:copy}),10);});

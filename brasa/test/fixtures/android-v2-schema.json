@@ -1,0 +1,13 @@
+[
+  "CREATE TABLE categories(name TEXT PRIMARY KEY)",
+  "CREATE TABLE products(id INTEGER PRIMARY KEY,name TEXT NOT NULL,category TEXT REFERENCES categories(name),price INTEGER CHECK(price>=0),description TEXT,active INTEGER,position INTEGER,image TEXT,demo INTEGER)",
+  "CREATE TABLE customers(id INTEGER PRIMARY KEY,name TEXT NOT NULL,phone TEXT,notes TEXT,demo INTEGER,normalized_phone TEXT)",
+  "CREATE UNIQUE INDEX customer_phone ON customers(normalized_phone) WHERE normalized_phone<>''",
+  "CREATE TABLE orders(id INTEGER PRIMARY KEY,customerId INTEGER REFERENCES customers(id),name TEXT,phone TEXT,date TEXT,time TEXT,status INTEGER CHECK(status BETWEEN 0 AND 6),notes TEXT,created TEXT,demo INTEGER)",
+  "CREATE INDEX orders_date ON orders(date,time)",
+  "CREATE INDEX orders_customer ON orders(customerId)",
+  "CREATE TABLE order_lines(orderId INTEGER REFERENCES orders(id) ON DELETE CASCADE,position INTEGER,productId INTEGER REFERENCES products(id),name TEXT,price INTEGER,catalogPrice INTEGER,qty INTEGER CHECK(qty>0),notes TEXT,PRIMARY KEY(orderId,position))",
+  "CREATE TABLE status_history(orderId INTEGER REFERENCES orders(id) ON DELETE CASCADE,position INTEGER,status INTEGER,at TEXT,PRIMARY KEY(orderId,position))",
+  "CREATE TABLE audit(orderId INTEGER REFERENCES orders(id) ON DELETE CASCADE,position INTEGER,field TEXT,before TEXT,after TEXT,at TEXT,PRIMARY KEY(orderId,position))",
+  "CREATE TABLE settings(key TEXT PRIMARY KEY,value TEXT NOT NULL)"
+]

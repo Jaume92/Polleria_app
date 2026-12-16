@@ -1,0 +1,33 @@
+#pickup-open[hidden], #pickup-summary-view[hidden], #kitchen-orders-view[hidden], .pickup-summary [hidden] { display: none !important; }
+.pickup-summary { max-width: 1600px; margin: 0 auto; }
+.pickup-filters, .pickup-custom { display: flex; align-items: end; flex-wrap: wrap; gap: 16px; }
+.pickup-filters { padding: 18px; background: #fff; border: 1px solid var(--border); border-radius: 12px; }
+.pickup-filters label, .pickup-custom label { display: grid; gap: 7px; flex: 1; min-width: 180px; color: var(--muted); font-size: 14px; }
+.pickup-filters input, .pickup-filters select, .pickup-custom input { width: 100%; min-height: 48px; font: inherit; font-size: 18px; }
+.pickup-filters button { min-height: 48px; }
+.pickup-custom { margin-top: 14px; max-width: 600px; }
+.pickup-count { margin: 20px 0; color: var(--muted); font-size: 18px; }
+.pickup-error { margin: 12px 0; color: var(--red); }
+.pickup-table-wrap { overflow-x: auto; background: #fff; border: 1px solid var(--border); border-radius: 12px; }
+.pickup-table { width: 100%; border-collapse: collapse; text-align: left; }
+.pickup-table th { background: #f1f1ef; color: #555; font-size: 15px; font-weight: 600; }
+.pickup-table th, .pickup-table td { padding: 17px 22px; }
+.pickup-table td { border-top: 1px solid var(--border); font-size: 25px; font-weight: 700; overflow-wrap: anywhere; }
+.pickup-table th:first-child { width: 150px; }
+.pickup-table td:first-child { width: 150px; text-align: left; font-size: 31px; font-variant-numeric: tabular-nums; }
+.pickup-table td:last-child { overflow-wrap: anywhere; }
+.pickup-empty { margin: 22px 0; padding: 22px; text-align: center; color: var(--muted); }
+.pickup-footer { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 18px; margin-top: 22px; }
+.pickup-footer p { color: var(--muted); font-size: 13px; }
+.pickup-footer button { min-height: 46px; }
+@media (max-width: 600px) {
+  .pickup-filters { padding: 12px; gap: 12px; }
+  .pickup-filters label, .pickup-custom label { min-width: 130px; }
+  .pickup-filters button { width: 100%; }
+  .pickup-table th, .pickup-table td { padding: 13px 10px; }
+  .pickup-table th { font-size: 12px; }
+  .pickup-table td { font-size: 18px; }
+  .pickup-table th:first-child, .pickup-table td:first-child { width: 112px; }
+  .pickup-table td:first-child { font-size: 24px; }
+  .pickup-count { font-size: 16px; }
+}
